@@ -1,0 +1,20 @@
+.container{
+    max-width: 1440px;
+    width: 100%;
+    background-color: cadetblue;
+    height: 100vh;
+    text-align: center;
+}
+.weather-card{
+    background-color:burlywood;
+    width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+    border-radius: 15px;
+}
+#max-temperature{
+    color: yellow;
+}
+#min-temperature{
+    color: blue;
+}
