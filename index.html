@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather-App</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+    <main>
+        <form class="input-and-label">
+            <input class="search" type="search" placeholder="تهران" />
+            <label class="current-date" id="current-date">سه شنبه 17 آذر</label>
+        </form>
+        <section class="weather">
+            <div class="aside">
+                <img src="./image/06509ff97ca4966e34e878881cc49db475d84799.png" class="aside-image" alt="وضعیت هوا" />
+                <P id="city-name">تهران</P>
+                <h3 id="temperature">14<span>°</span></h3>
+                <p id="weather-status">باران ملایم</p>
+
+                <ul class="aside-temperature" >
+                    <li id="max-temperature">21<span>°</span> حداکثر</li>
+                    <li id="min-temperature">17<span>°</span> حداقل</li>
+                </ul>
+            </div>
+            <div class="forecast">
+                <div class="forecast-header">
+                    <div class="prediction-1">
+                        <svg width="20" height="24" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M15 2.33333H19C19.2652 2.33333 19.5196 2.45625 19.7071 2.67504C19.8946 2.89383 20 3.19058 20 3.5V22.1667C20 22.4761 19.8946 22.7728 19.7071 22.9916C19.5196 23.2104 19.2652 23.3333 19 23.3333H1C0.734784 23.3333 0.48043 23.2104 0.292893 22.9916C0.105357 22.7728 0 22.4761 0 22.1667V3.5C0 3.19058 0.105357 2.89383 0.292893 2.67504C0.48043 2.45625 0.734784 2.33333 1 2.33333H5V0H7V2.33333H13V0H15V2.33333ZM18 9.33333V4.66667H15V7H13V4.66667H7V7H5V4.66667H2V9.33333H18ZM18 11.6667H2V21H18V11.6667ZM4 14H9V18.6667H4V14Z"
+                                fill="white" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span>پیش‌بینی روزهای آینده</span>
+                    </div>
+
+                </div>
+            </div>
+            <div class="forecast-days">
+                <ul class="card">
+                    <li class="li-text">چهارشنبه</li>
+                    <li><img src="./image/rain.png" class="cloud-icon" /></li>
+                    <li class="li-text-Temperature">18<span>&#176;</span> حداکثر</li>
+                    <li class="li-text-Temperature">11<span>&#176;</span> حداقل</li>
+                </ul>
+                <hr />
+                <ul class="card">
+                    <li class="li-text">پنج شنبه</li>
+                    <li><img src="./image/Snow.png" class="cloud-icon" /></li>
+                    <li class="li-text-Temperature">15<span>&#176;</span> حداکثر</li>
+                    <li class="li-text-Temperature">10<span>&#176;</span> حداقل</li>
+                </ul>
+                <hr />
+                <ul class="card">
+                    <li class="li-text">جمعه</li>
+                    <li><img src="./image/Thunder and Lightning.png" class="cloud-icon" /></li>
+                    <li class="li-text-Temperature">12<span>&#176;</span> حداکثر</li>
+                    <li class="li-text-Temperature">7<span>&#176;</span> حداقل</li>
+                </ul>
+                <hr />
+                <ul class="card">
+                    <li class="li-text">شنبه</li>
+                    <li><img src="./image/rain.png" class="cloud-icon" /></li>
+                    <li class="li-text-Temperature">9<span>&#176;</span> حداکثر</li>
+                    <li class="li-text-Temperature">5<span>&#176;</span> حداقل</li>
+                </ul>
+                <hr />
+                <ul class="card">
+                    <li class="li-text">یک شنبه</li>
+                    <li><img src="./image/Sun cloud mid rain.png" class="cloud-icon" /></li>
+                    <li class="li-text-Temperature">14<span>&#176;</span> حداکثر</li>
+                    <li class="li-text-Temperature">11<span>&#176;</span> حداقل</li>
+                </ul>
+                <hr />
+                <ul class="card">
+                    <li class="li-text">دوشنبه</li>
+                    <li><img src="./image/Sun cloud hailstone.png" class="cloud-icon" /></li>
+                    <li class="li-text-Temperature">24<span>&#176;</span> حداکثر</li>
+                    <li class="li-text-Temperature">17<span>&#176;</span> حداقل</li>
+                </ul>
+            </div>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
