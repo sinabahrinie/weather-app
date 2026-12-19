@@ -12,16 +12,19 @@
 <body>
     <main>
         <form class="input-and-label">
-            <input class="search" type="search" placeholder="تهران" />
+            <div class="search-wrapper">
+            <input class="search" type="search" placeholder="جستجوی شهر..." id="city-search"/>
+            <ul class="city-list" id="city-list"></ul>
+        </div>
             <label class="current-date" id="current-date">سه شنبه 17 آذر</label>
         </form>
         <section class="weather">
             <div class="aside">
-                <img src="./image/06509ff97ca4966e34e878881cc49db475d84799.png" class="aside-image" alt="وضعیت هوا" />
+                <p id="error-message"></p>
+                <img src="./image/06509ff97ca4966e34e878881cc49db475d84799.png" class="aside-image" alt="وضعیت هوا" id="weather-icon" />
                 <P id="city-name">تهران</P>
                 <h3 id="temperature">14<span>°</span></h3>
                 <p id="weather-status">باران ملایم</p>
-
                 <ul class="aside-temperature" >
                     <li id="max-temperature">21<span>°</span> حداکثر</li>
                     <li id="min-temperature">17<span>°</span> حداقل</li>
@@ -42,8 +45,8 @@
 
                 </div>
             </div>
-            <div class="forecast-days">
-                <ul class="card">
+            <div class="forecast-days" id="forecast-container">
+                <!-- <ul class="card">
                     <li class="li-text">چهارشنبه</li>
                     <li><img src="./image/rain.png" class="cloud-icon" /></li>
                     <li class="li-text-Temperature">18<span>&#176;</span> حداکثر</li>
@@ -83,7 +86,7 @@
                     <li><img src="./image/Sun cloud hailstone.png" class="cloud-icon" /></li>
                     <li class="li-text-Temperature">24<span>&#176;</span> حداکثر</li>
                     <li class="li-text-Temperature">17<span>&#176;</span> حداقل</li>
-                </ul>
+                </ul> -->
             </div>
             </div>
         </section>

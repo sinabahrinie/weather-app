@@ -161,3 +161,39 @@ hr {
     border-top: 1px solid rgba(255, 255, 255, 0.15);
     margin: 2px 0;
 }
+.search-wrapper {
+    position: relative;
+    width: 418px;
+}
+
+.city-list {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    background-color: #0a6a8a;
+    border-radius: 16px;
+    margin-top: 8px;
+    padding: 8px 0;
+    list-style: none;
+    display: none;
+    z-index: 100;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.city-list.show {
+    display: block;
+}
+
+.city-list li {
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 16px;
+}
+
+.city-list li:hover {
+    background-color: #0d8bb5;
+}
