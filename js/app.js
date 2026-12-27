@@ -10,7 +10,8 @@ const weatherDescriptions = {
     71:"برف",73:"برف",75:"برف",
     80:"رگبار باران",81:"رگبار باران",82:"رگبار باران",
     85:"رگبار برف",86:"رگبار برف",
-    96:"رعد و برق",97:"رعد و برق",99:"رعد و برق"
+    96:"رعد و برق",97:"رعد و برق",99:"رعد و برق",77: "دانه‌های برف",
+95: "رعد و برق"
 };
 const weatherIcons = {
     0: "./image/day.svg",
@@ -24,10 +25,35 @@ const weatherIcons = {
     85:"./image/snowy-5.svg",86:"./image/snowy-5.svg",
     95:"./image/thunder.svg",96:"./image/thunder.svg",97:"./image/thunder.svg",99:"./image/thunder.svg"
 };
+//==========================================================================
+function getThemeByHour(hour = new Date().getHours()) {
+  return (hour >= 6 && hour < 18) ? "day" : "night";
+}
 
+function applyTheme(hour) {
+  const theme = getThemeByHour(hour);
+  document.body.classList.remove("day", "night");
+  document.body.classList.add(theme);
+}
+
+//=================================================================
+
+function renderPersianDate() {
+  const el = document.querySelector("#current-date");
+  if (!el) return;
+
+  const formatter = new Intl.DateTimeFormat("fa-IR", {
+    calendar: "persian",
+    weekday: "long",
+    day: "numeric",
+    month: "long"
+  });
+
+  el.textContent = formatter.format(new Date());
+}
+//=================================================================
 function  renderCurrent(data,city){
     const cityNameElement=document.querySelector('#city-name');
-    console.log(cityNameElement);
     const icon=document.querySelector('#weather-icon');
     const descElement=document.querySelector('#weather-status');
     const currentTempElement=document.querySelector('#temperature');
@@ -45,7 +71,6 @@ function  renderCurrent(data,city){
 
 function renderForecast(data){
     const container=document.querySelector('#forecast-container');
-    console.log(data.daily);
     if(!container) {
         console.error("no Founded");
         return;
@@ -64,13 +89,10 @@ function renderForecast(data){
         
         const iconLi=document.createElement('li');
         const img=document.createElement('img');
-        img.src = weatherIcons[data.daily.weather_code[i]] ?? "./image/default.png";;
+        img.src = weatherIcons[data.daily.weather_code[i]] ?? "./image/default.png";
         img.className='cloud-icon';
         iconLi.appendChild(img); 
-         ul.appendChild(iconLi);
-
-         
-        
+        ul.appendChild(iconLi);
         const maxTempLi = document.createElement('li');
         maxTempLi.className = 'li-text-Temperature';
         maxTempLi.innerHTML = `${data.daily.temperature_2m_max[i]}<span class="degree">&#176;</span> حداکثر`;
@@ -91,7 +113,6 @@ const searchForm = document.querySelector('.input-and-label');
 const cities=["تهران","اصفهان","شیراز"]
 function createCityList(citiesList=cities){
   cityList.innerHTML = '';
-
   cities.forEach(item => {
     const li = document.createElement('li');
     li.textContent = item;
@@ -114,9 +135,6 @@ function selectCity(cityName) {
      return response.json();
     })
     .then(data=>{
-      console.log("City:", cityName);
-      console.log("API response:", data);
-      console.log("Results:", data.results);
       if(!data.results ||data.results.length===0){
         const cityNameElement = document.querySelector('#city-name');
         cityNameElement.textContent = "شهر موردنظر پیدا نشد";
@@ -135,19 +153,16 @@ function selectCity(cityName) {
       return response.json();
   })
     .then(apiData => {
-     console.log(apiData.current.temperature_2m);
-     console.log(apiData.daily);
-     console.log(apiData.daily.temperature_2m_max);
-     console.log(apiData.daily.temperature_2m_min);
      renderCurrent(apiData,city);
      renderForecast(apiData);
-     console.log(apiData.current);
    })
   })
 .catch(error => {
     errorMessageElement.textContent = error.message;
-    console.error(error);
-});
+})
+.finally(() => {
+      document.body.classList.remove("loading");
+    });
  
 
   searchInput.value = cityName;
@@ -159,10 +174,8 @@ function showCityList() {
   createCityList();
   cityList.classList.add('show');
 }
-
 searchInput.addEventListener('focus', showCityList);
 searchInput.addEventListener('click', showCityList);
-
 searchInput.addEventListener('input', () => {
   const value = searchInput.value.trim();
   const filtered = cities.filter(item =>
@@ -187,3 +200,78 @@ searchForm.addEventListener('submit', (event) => {
     }
     selectCity(cityName)
 });
+//=================================================
+window.addEventListener("DOMContentLoaded", () => {
+  setInterval(() => {
+    applyTheme();
+  }, 60 * 1000);
+
+  const savedCity = localStorage.getItem("selectedCity") || "تهران";
+  selectCity(savedCity);
+});
+const themeButton = document.querySelector("#theme-btn");
+themeButton.addEventListener("click", function() {
+    document.body.classList.toggle("dark");
+});
+
+// انتخاب ورودی‌های ساعت
+const startTimeInput = document.querySelector("#start-time");
+const endTimeInput = document.querySelector("#end-time");
+
+// تبدیل زمان HH:mm به دقیقه
+function timeToMinutes(time) {
+    const timeParts = time.split(":");
+
+    const hours = Number(timeParts[0]);
+    const minutes = Number(timeParts[1]);
+
+    return hours * 60 + minutes;
+}
+
+// بررسی و به‌روزرسانی تم
+function updateTheme() {
+    // دریافت ساعت‌های انتخاب‌شده
+    const startValue = startTimeInput.value;
+    const endValue = endTimeInput.value;
+
+    // اگر ساعت‌ها انتخاب نشده باشند، کاری انجام نده
+    if (!startValue || !endValue) {
+        return;
+    }
+
+    // تبدیل ساعت‌ها به دقیقه
+    const start = timeToMinutes(startValue);
+    const end = timeToMinutes(endValue);
+
+    // دریافت زمان فعلی
+    const now = new Date();
+    const currentMinutes = now.getHours() * 60 + now.getMinutes();
+
+    let isDarkTime;
+
+    // بازه معمولی
+    if (start < end) {
+        isDarkTime = currentMinutes >= start && currentMinutes < end;
+    }
+    // بازه‌ای که از نیمه‌شب عبور می‌کند
+    else if (start > end) {
+        isDarkTime = currentMinutes >= start || currentMinutes < end;
+    }
+    // اگر ساعت شروع و پایان یکسان باشند
+    else {
+        isDarkTime = false;
+    }
+
+    // اعمال تم
+    document.body.classList.toggle("dark", isDarkTime);
+}
+
+// بررسی زمان هنگام تغییر ورودی‌ها
+startTimeInput.addEventListener("change", updateTheme);
+endTimeInput.addEventListener("change", updateTheme);
+
+// بررسی اولیه هنگام بارگذاری صفحه
+updateTheme();
+
+// بررسی مجدد هر دقیقه
+setInterval(updateTheme, 60000);

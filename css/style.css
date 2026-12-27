@@ -197,3 +197,9 @@ hr {
 .city-list li:hover {
     background-color: #0d8bb5;
 }
+
+
+.dark {
+    background-color: #222;
+    color: white;
+}

@@ -12,11 +12,18 @@
 <body>
     <main>
         <form class="input-and-label">
-            <div class="search-wrapper">
-            <input class="search" type="search" placeholder="جستجوی شهر..." id="city-search"/>
-            <ul class="city-list" id="city-list"></ul>
-        </div>
-            <label class="current-date" id="current-date">سه شنبه 17 آذر</label>
+         <div class="search-wrapper">
+             <input class="search" type="search" placeholder="جستجوی شهر..." id="city-search"/>
+                <ul class="city-list" id="city-list"></ul>
+                <div>
+                    <label for="start-time">شروع تم تاریک</label>
+                    <input type="time" id="start-time">
+                    <label for="end-time">پایان تم تاریک</label>
+                    <input type="time" id="end-time">
+                    <button type="button" id="theme-btn">Change Theme</button>
+                </div>
+                <label class="current-date" id="current-date">سه شنبه 17 آذر</label>
+            </div>
         </form>
         <section class="weather">
             <div class="aside">
